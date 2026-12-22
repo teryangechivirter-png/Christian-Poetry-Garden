@@ -39,26 +39,30 @@ function showPoems() {
   });
 }
 async function loadPoems() {
-if (!db) return;
+  if (!db) return;
 
-try {
-const q = query(
-collection(db, 'poems'),
-where('published', '==', true)
-);
+  try {
+    const q = query(
+      collection(db, 'poems'),
+      where('published', '==', true)
+    );
 
-const snap = await getDocs(q);  
+    const snap = await getDocs(q);
 
-poems = snap.docs.map(d => ({  
-  id: d.id,  
-  ...d.data()  
-}));  
+    poems = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
 
-poems.sort((a, b) => {  
-  const dateA = a.createdAt?.toMillis?.() || 0;  
-  const dateB = b.createdAt?.toMillis?.() || 0;  
-  return dateB - dateA;  
-});  
+    showPoems();
+
+    console.log('Poems retrieved:', poems.length);
+
+  } catch (e) {
+    console.error('Firestore loading error:', e);
+    status('Database error: ' + e.message);
+  }
+}
 
 showPoems();
 
