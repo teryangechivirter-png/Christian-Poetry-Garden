@@ -39,14 +39,34 @@ function showPoems() {
   });
 }
 async function loadPoems() {
-  if (!db) return;
-  try {
-    const q = query(collection(db, 'poems'), where('published', '==', true), orderBy('createdAt', 'desc'));
-    const snap = await getDocs(q); poems = snap.docs.map(d => ({ id:d.id, ...d.data() })); showPoems();
-  } catch (e) { $('poems').textContent = 'Published poems could not be loaded yet. Check the Firebase setup and Firestore rules.'; console.error(e); }
+if (!db) return;
+
+try {
+const q = query(
+collection(db, 'poems'),
+where('published', '==', true)
+);
+
+const snap = await getDocs(q);  
+
+poems = snap.docs.map(d => ({  
+  id: d.id,  
+  ...d.data()  
+}));  
+
+poems.sort((a, b) => {  
+  const dateA = a.createdAt?.toMillis?.() || 0;  
+  const dateB = b.createdAt?.toMillis?.() || 0;  
+  return dateB - dateA;  
+});  
+
+showPoems();
+
+} catch (e) {
+console.error('Firestore loading error:', e);
+throw e;
 }
-function beginEdit(p) { editingId = p.id; $('title').value = p.title; $('category').value = p.category; $('body').value = p.body; $('poemForm').querySelector('.publish').textContent = 'Save changes'; $('cancelEdit').hidden = false; $('author').scrollIntoView?.(); }
-function clearEditor() { editingId = null; $('poemForm').reset(); $('poemForm').querySelector('.publish').textContent = 'Publish poem online'; $('cancelEdit').hidden = true; }
+}
 
 $('search').addEventListener('input', showPoems);
 document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => {
