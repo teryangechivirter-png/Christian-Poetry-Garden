@@ -1,1 +1,66 @@
 :root{--ink:#29243b;--muted:#777187;--purple:#66529b;--deep:#292343;--lav:#eeeafb;--cream:#fbf9f5;--gold:#c7a15c;--line:#ece7f1}*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}header{background:radial-gradient(circle at 50% 0%,#5a4a88 0,#393057 48%,#25203c 100%);color:#fff;padding:48px 20px 34px;text-align:center}header .eyebrow,.section-kicker{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:#d9cafa}h1{font-size:clamp(42px,8vw,70px);line-height:1.1;margin:12px 0 7px;font-weight:normal}header>p{margin:0;color:#eee8ff;font-size:17px}.verse{margin:20px auto 0;color:#e4d9ff;font-size:14px;font-style:italic;max-width:600px}.author-mark{margin:25px auto 0;font:600 12px Arial,sans-serif;letter-spacing:3px;color:#f0dfb9}.author-mark span{display:block;margin-top:6px;font:italic 15px Georgia,serif;letter-spacing:.3px;color:#fff}.main-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:25px}.main-nav a{color:#f1eaff;text-decoration:none;font:13px Arial,sans-serif;border-bottom:1px solid #a99acb;padding-bottom:4px}main{max-width:1100px;margin:0 auto;padding:34px 18px 70px}.intro{text-align:center;max-width:700px;margin:0 auto 30px}.intro h2,.about h2,.collection-heading h2{font-weight:normal;font-size:29px;margin:0 0 7px}.intro p,.collection-heading p{color:var(--muted);margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 9px 30px #34245a0b}.about{max-width:800px;margin:0 auto 54px;text-align:center;padding:32px clamp(20px,5vw,54px)}.about .section-kicker,.collection-heading .section-kicker,.author-panel .section-kicker{color:var(--gold)}.about h2{margin-top:7px}.about p{max-width:650px;margin:10px auto;color:#5f5a70}.about-signature{font-style:italic!important;margin-top:22px!important}.about-signature span{font-size:19px;color:var(--purple)}.collection-heading{text-align:center;margin-bottom:18px}.collection-heading h2{margin-top:6px}.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid #d9d3e9;background:#fff;color:var(--purple);padding:10px 18px;border-radius:30px;cursor:pointer;font:14px Arial,sans-serif}.tab.active{background:var(--purple);color:white;border-color:var(--purple)}.poetry-head{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}.panel h3{font-size:22px;font-weight:normal;margin:5px 0 15px}.poetry-head h3{margin:0}.search,.field input,.field textarea,.field select{width:100%;border:1px solid #ded9e8;border-radius:10px;padding:12px;font:15px Arial,sans-serif;background:#fff;color:var(--ink)}.search{max-width:250px;padding:10px}.field{margin:13px 0}.field label{display:block;font:11px Arial,sans-serif;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}textarea{min-height:190px;resize:vertical;line-height:1.7}.publish,.google-button,.secondary{width:100%;border:0;border-radius:10px;padding:13px;font:15px Arial,sans-serif;cursor:pointer}.publish{background:var(--purple);color:white}.publish:hover{background:#514080}.google-button{background:#fff;border:1px solid #d9d9df;color:#29243b;font-weight:600}.google-g{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:8px;border-radius:50%;font:bold 17px Arial;color:#4285f4}.secondary{margin-top:10px;background:#f1eef8;color:#514080}.note,.status{font:13px/1.6 Arial,sans-serif;color:var(--muted)}.status{margin:14px 0 0}.author-panel{max-width:760px;margin:55px auto 0}.author-panel h2{font-size:28px;font-weight:normal;margin:4px 0 10px}.account-info{font:14px Arial,sans-serif;color:#514080}.uid-box{background:#f7f5fb;border:1px solid var(--line);border-radius:10px;padding:12px;margin:15px 0;font:12px/1.6 Arial,sans-serif;overflow-wrap:anywhere}.uid-box code{display:block;margin:6px 0;color:#514080}.uid-box p{margin:5px 0 0;color:var(--muted)}.poem{padding:20px 4px;border-bottom:1px solid #eeeaf3}.poem:last-child{border-bottom:0}.tag{display:inline-block;background:var(--lav);color:var(--purple);font:11px Arial,sans-serif;padding:4px 9px;border-radius:20px;margin-bottom:8px}.poem h4{font-size:23px;font-weight:normal;margin:0 0 8px}.poem-body{white-space:pre-wrap;font-size:16px;color:#4a465c}.byline{font:12px Arial,sans-serif;color:var(--muted);margin-top:12px}.delete{border:0;background:transparent;color:#9b5361;cursor:pointer;font:12px Arial,sans-serif;padding:8px 12px 8px 0}.poem-actions{display:flex;gap:15px}.empty{text-align:center;color:var(--muted);padding:35px 10px}.empty strong{display:block;color:var(--ink);font-size:20px;font-weight:normal;margin-bottom:5px}footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:27px 18px;border-top:1px solid var(--line)}footer p{margin:4px}.footer-title{font:20px Georgia,serif;color:var(--purple)}[hidden]{display:none!important}button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:760px){header{padding-top:38px}.poetry-head{align-items:stretch;flex-direction:column}.search{max-width:none}.panel{padding:20px}}
+/* Flying butterflies for Christian Poetry Garden */
+.butterfly-garden {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.butterfly-garden span {
+  position: absolute;
+  left: -50px;
+  font-size: 25px;
+  animation: butterfly-fly 18s linear infinite;
+}
+
+.butterfly-garden span:nth-child(1) {
+  top: 15%;
+  animation-duration: 17s;
+}.butterfly-garden span:nth-child(2) {
+  top: 35%;
+  animation-duration: 23s;
+  animation-delay: 3s;
+}
+
+.butterfly-garden span:nth-child(3) {
+  top: 55%;
+  animation-duration: 20s;
+  animation-delay: 6s;
+}
+
+.butterfly-garden span:nth-child(4) {
+  top: 75%;
+  animation-duration: 25s;
+  animation-delay: 2s;
+}.butterfly-garden span:nth-child(5) {
+  top: 25%;
+  animation-duration: 22s;
+  animation-delay: 9s;
+}
+
+.butterfly-garden span:nth-child(6) {
+  top: 65%;
+  animation-duration: 19s;
+  animation-delay: 12s;
+}
+
+@keyframes butterfly-fly {
+  0% {
+    left: -50px;
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-45px) rotate(15deg);
+  }
+  100% {
+    left: 110%;
+    transform: translateY(25px) rotate(-15deg);
+  }
+}@media (prefers-reduced-motion: reduce) {
+  .butterfly-garden span {
+    animation: none;
+    display: none;
+  }
+}
