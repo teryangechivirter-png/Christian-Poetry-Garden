@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == '1Ilkar5R4nSMZfRCbSiSWikbMWD3';
+    }
+
+    match /poems/{poemId} {
+      // Anyone can read published poems. The author can also read their own drafts.
+      allow get, list: if resource.data.published == true || isOwner();
+
+      // Only the signed-in owner can create poems for this site.
+      allow create: if isOwner()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.author == 'Teryange Daniel'
+        && request.resource.data.published == true
+        && request.resource.data.category in ['Christian Poetry', 'General Poetry']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 10000;
+
+      // Only the owner of an existing poem can edit or delete it.
+      allow update: if isOwner()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.author == 'Teryange Daniel'
+        && request.resource.data.published == true
+        && request.resource.data.category in ['Christian Poetry', 'General Poetry']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 10000;
+      allow delete: if isOwner() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

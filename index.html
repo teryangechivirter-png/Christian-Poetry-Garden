@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Christian Poetry Garden — Christian poetry and thoughtful writing by Teryange Daniel.">
+  <title>Christian Poetry Garden | Teryange Daniel</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">A little corner for words that matter</div><h1>Christian Poetry Garden</h1>
+  <p>Faith in every line. Beauty in every word.</p>
+  <div class="verse">“Let the words of my mouth… be acceptable in thy sight.” — Psalm 19:14</div>
+  <div class="author-mark">TERYANGE DANIEL <span>Christian Poet &amp; Writer</span></div>
+  <nav class="main-nav"><a href="#collection">Poetry Collection</a><a href="#about">About the Poet</a><a href="#author">Author Login</a></nav>
+</header>
+<main>
+  <section class="intro"><h2>Where words find a home</h2><p>A home for poems that glorify God, encourage the heart, tell stories, and celebrate the beauty of life.</p></section>
+  <section class="about panel" id="about"><div class="section-kicker">MEET THE WRITER</div><h2>About the Poet</h2>
+    <p><strong>Teryange Daniel</strong> is a Christian poet and writer who loves God, literature, and the beauty of creative expression.</p>
+    <p>Through Christian poetry and other thoughtful writing, this space is dedicated to words that inspire faith, encourage the heart, and give meaningful thoughts a place to bloom.</p>
+    <p class="about-signature">With faith and words,<br><span>Teryange Daniel</span></p>
+  </section>
+  <section id="collection" class="collection-section"><div class="collection-heading"><div class="section-kicker">THE WRITING</div><h2>The Poetry Collection</h2><p>Explore Christian poetry and poetry on the many experiences of life.</p></div>
+    <div class="tabs"><button class="tab active" data-filter="all">All Poems</button><button class="tab" data-filter="Christian Poetry">Christian Poetry</button><button class="tab" data-filter="General Poetry">General Poetry</button></div>
+    <section class="panel poems-panel" aria-live="polite"><div class="poetry-head"><h3 id="listTitle">The poetry collection</h3><input class="search" id="search" placeholder="Search poems…" aria-label="Search poems"></div><div id="poems"><div class="empty"><strong>Loading the garden…</strong><span>Please wait while published poems are fetched.</span></div></div></section>
+  </section>
+  <section class="panel author-panel" id="author"><div class="section-kicker">AUTHOR'S DESK</div><h2>Author Dashboard</h2>
+    <p class="note">Only the authorised owner account can publish, edit or delete poems. Readers do not need to sign in.</p>
+    <div id="loginPanel">
+      <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Your email address" required></div>
+      <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+      <button class="google-button" id="signIn" type="button">Sign in with email and password</button>
+      <button class="secondary" id="resetPassword" type="button">Send password reset email</button>
+    </div>
+    <div id="accountPanel" hidden>
+      <p id="accountInfo" class="account-info"></p>
+      <form id="poemForm">
+        <div class="field"><label for="title">POEM TITLE</label><input id="title" maxlength="90" placeholder="Give your poem a title" required></div>
+        <div class="field"><label for="category">CATEGORY</label><select id="category"><option>Christian Poetry</option><option>General Poetry</option></select></div>
+        <div class="field"><label for="body">YOUR POEM</label><textarea id="body" maxlength="10000" placeholder="Let your words bloom here…" required></textarea></div>
+        <button class="publish" type="submit">Publish poem online</button><button class="secondary" id="cancelEdit" type="button" hidden>Cancel editing</button>
+      </form>
+      <button class="secondary" id="signOut" type="button">Sign out</button>
+    </div>
+    <p id="status" class="status" role="status">Firebase setup is required before sign-in and online publishing can work.</p>
+  </section>
+</main>
+<footer><div class="footer-title">Christian Poetry Garden</div><p>Write with faith. Write with purpose. Write from the heart.</p><p>© <span id="year"></span> Teryange Daniel · Christian Poet &amp; Writer</p></footer>
+<script type="module" src="script.js"></script>
+</body></html>
