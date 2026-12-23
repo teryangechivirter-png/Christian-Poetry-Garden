@@ -5,7 +5,7 @@ import { firebaseConfig } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
 $('year').textContent = new Date().getFullYear();
-let app, auth, db, currentUser = null, poems = [], activeFilter = 'all', editingId = null, loadError = '';
+let app, auth, db, currentUser = null, poems = [], activeFilter = 'all', editingId = null, loadError = '', loading = true;
 const status = message => { $('status').textContent = message; };
 const configured = firebaseConfig && firebaseConfig.apiKey && !String(firebaseConfig.apiKey).includes('PASTE_');
 
@@ -13,8 +13,9 @@ function showPoems() {
   const term = $('search').value.trim().toLowerCase();
   const visible = poems.filter(p => (activeFilter === 'all' || p.category === activeFilter) && `${p.title} ${p.author} ${p.body} ${p.category}`.toLowerCase().includes(term));
   $('listTitle').textContent = activeFilter === 'all' ? 'The poetry collection' : activeFilter;
-  const root = $('poems'); root.replaceChildren();
-  if (loadError && !poems.length) { root.textContent = loadError; return; }
+  const root = $('poems');
+  if (!poems.length && (loading || loadError)) { root.textContent = loadError || 'Loading the garden…'; return; }
+  root.replaceChildren();
   if (!visible.length) {
     const empty = document.createElement('div'); empty.className = 'empty';
     const heading = document.createElement('strong'); heading.textContent = poems.length ? 'No poems found' : 'Your garden is waiting';
@@ -41,17 +42,19 @@ function showPoems() {
 }
 async function loadPoems() {
   if (!db) return false;
+  let timer;
   try {
     // No orderBy here: combined with where() it needs a Firestore composite index.
     const q = query(collection(db, 'poems'), where('published', '==', true));
-    const snap = await getDocs(q);
+    const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('no reply from the database after 15 seconds')), 15000); });
+    const snap = await Promise.race([getDocs(q), timeout]);
     const time = p => p.createdAt?.toMillis?.() ?? (Date.parse(p.createdAt) || 0);
-    poems = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => time(b) - time(a));
-    loadError = ''; showPoems(); return true;
+    poems = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((x, y) => time(y) - time(x));
+    loading = false; loadError = ''; showPoems(); return true;
   } catch (e) {
-    loadError = `Published poems could not be loaded (${e.code || e.message}).`;
+    loading = false; loadError = `Published poems could not be loaded (${e.code || e.message}).`;
     showPoems(); console.error(e); return false;
-  }
+  } finally { clearTimeout(timer); }
 }
 function beginEdit(p) { editingId = p.id; $('title').value = p.title; $('category').value = p.category; $('body').value = p.body; $('poemForm').querySelector('.publish').textContent = 'Save changes'; $('cancelEdit').hidden = false; $('author').scrollIntoView?.(); }
 function clearEditor() { editingId = null; $('poemForm').reset(); $('poemForm').querySelector('.publish').textContent = 'Publish poem online'; $('cancelEdit').hidden = true; }
@@ -101,12 +104,13 @@ if (!configured) {
 } else {
   try {
     app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app);
-    await loadPoems();
+    status('Connecting to Firebase…');
     onAuthStateChanged(auth, async user => {
       currentUser = user; $('loginPanel').hidden = !!user; $('accountPanel').hidden = !user;
       if (user) { $('accountInfo').textContent = `Signed in as ${user.email || 'your account'}.`; status('Signed in. You can now manage your poems.'); }
       else status('You are signed out. Published poems remain visible to everyone.');
       showPoems();
     });
+    loadPoems();
   } catch(e) { status(`Firebase could not start: ${e.message}`); console.error(e); }
 }
