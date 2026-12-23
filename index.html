@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Christian Poetry Garden — Christian poetry and thoughtful writing by Teryange Daniel.">
-  <title>Christian Poetry Garden | Teryange Daniel</title><link rel="stylesheet" href="style.css">
+  <title>Christian Poetry Garden | Teryange Daniel</title><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="butterfly-garden" aria-hidden="true">
-  <span>🦋</span>
-  <span>🦋</span>
-  <span>🦋</span>
-  <span>🦋</span>
-  <span>🦋</span>
-  <span>🦋</span>
+    <span>🦋</span>
+    <span>🦋</span>
+    <span>🦋</span>
+    <span>🦋</span>
+    <span>🦋</span>
+    <span>🦋</span>
   </div>
 <header>
   <div class="eyebrow">A little corner for words that matter</div><h1>Christian Poetry Garden</h1>
@@ -50,9 +50,10 @@
       </form>
       <button class="secondary" id="signOut" type="button">Sign out</button>
     </div>
-    <p id="status" class="status" role="status">Firebase setup is required before sign-in and online publishing can work.</p>
+    <p id="status" class="status" role="status">Waiting for script.js to start…</p>
   </section>
 </main>
 <footer><div class="footer-title">Christian Poetry Garden</div><p>Write with faith. Write with purpose. Write from the heart.</p><p>© <span id="year"></span> Teryange Daniel · Christian Poet &amp; Writer</p></footer>
-<script type="module" src="script.js"></script>
+<script type="module" src="script.js?v=2" onerror="document.getElementById('status').textContent='Could not load script.js, firebase-config.js or Firebase. Check the file names and your internet.'"></script>
 </body></html>
+
